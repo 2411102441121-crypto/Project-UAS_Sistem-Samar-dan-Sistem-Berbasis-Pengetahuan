@@ -1,0 +1,173 @@
+{
+  "gejala": {
+    "G01": "Kulit didominasi hijau",
+    "G02": "Kulit kekuningan",
+    "G03": "Kulit oranye",
+    "G04": "Kulit sedikit kemerahan",
+    "G05": "Kulit didominasi merah",
+    "G06": "Kulit merah cerah",
+    "G07": "Mulai lunak saat dipegang",
+    "G08": "Terlalu lunak atau lembek (terlalu matang), belum busuk",
+    "G09": "Berjamur, berbau tidak sedap, berlendir, atau membusuk",
+    "F01": "Suhu tempat simpan panas (hasil fuzzifikasi suhu)"
+  },
+  "kematangan": {
+    "P01": "Mentah",
+    "P02": "Hampir matang",
+    "P03": "Matang"
+  },
+  "tindakan": {
+    "T1": "Jual hari ini",
+    "T2": "Olah menjadi sambal atau saus",
+    "T3": "Buang",
+    "T4": "Simpan dulu di tempat teduh, kering, berventilasi; belum prioritas jual",
+    "T5": "Pindahkan ke tempat teduh dan periksa lebih sering",
+    "T6": "Belah satu tomat untuk memeriksa bagian dalam",
+    "T7": "Jual lebih dulu bila kondisinya masih layak (kondisi lebih cepat menurun)"
+  },
+  "aturan": [
+    {
+      "id": "R1",
+      "if": [
+        "G01"
+      ],
+      "op": "AND",
+      "then": "P01",
+      "cf": 1.0,
+      "sumber": "Sesi 2, jawaban A"
+    },
+    {
+      "id": "R2",
+      "if": [
+        "G02"
+      ],
+      "op": "AND",
+      "then": "P02",
+      "cf": 0.9,
+      "sumber": "Sesi 2, jawaban B"
+    },
+    {
+      "id": "R3",
+      "if": [
+        "G03",
+        "G04"
+      ],
+      "op": "OR",
+      "then": "P02",
+      "cf": 0.9,
+      "sumber": "Sesi 2, jawaban C"
+    },
+    {
+      "id": "R4",
+      "if": [
+        "G05"
+      ],
+      "op": "AND",
+      "then": "P03",
+      "cf": 1.0,
+      "sumber": "Sesi 2, jawaban D"
+    },
+    {
+      "id": "R5",
+      "if": [
+        "G06"
+      ],
+      "op": "AND",
+      "then": "P03",
+      "cf": 1.0,
+      "sumber": "Sesi 2, jawaban E; Sesi 3, no. 6"
+    }
+  ],
+  "aturan_tindakan": [
+    {
+      "id": "A1",
+      "if": [
+        "P03",
+        "G07"
+      ],
+      "op": "AND",
+      "then": "T1",
+      "cf": 0.9,
+      "sumber": "Sesi 3, no. 1"
+    },
+    {
+      "id": "A2",
+      "if": [
+        "G08"
+      ],
+      "op": "AND",
+      "then": "T2",
+      "cf": 0.8,
+      "sumber": "Sesi 3, no. 2"
+    },
+    {
+      "id": "A3",
+      "if": [
+        "G09"
+      ],
+      "op": "AND",
+      "then": "T3",
+      "cf": 1.0,
+      "sumber": "Sesi 3, no. 3"
+    },
+    {
+      "id": "A4",
+      "if": [
+        "P01",
+        "P02"
+      ],
+      "op": "OR",
+      "then": "T4",
+      "cf": null,
+      "sumber": "Sesi 3, aturan kesembilan"
+    },
+    {
+      "id": "A5",
+      "if": [
+        "F01"
+      ],
+      "op": "AND",
+      "then": "T5",
+      "cf": null,
+      "sumber": "Sesi 3, aturan kedelapan"
+    },
+    {
+      "id": "A6",
+      "if": [
+        "P03"
+      ],
+      "op": "AND",
+      "then": "T6",
+      "cf": 0.2,
+      "sumber": "Sesi 3, no. 4"
+    },
+    {
+      "id": "A7",
+      "if": [
+        "P02",
+        "G07"
+      ],
+      "op": "AND",
+      "then": "T7",
+      "cf": null,
+      "sumber": "Sesi 3, no. 11"
+    }
+  ],
+  "eksklusif": [
+    [
+      "G07",
+      "G08"
+    ]
+  ],
+  "prioritas_tindakan": [
+    "T3",
+    "T2",
+    "T1",
+    "T7",
+    "T4"
+  ],
+  "tambahan": [
+    "T5",
+    "T6"
+  ]
+}
